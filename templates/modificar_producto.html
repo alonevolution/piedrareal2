@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Modificar Anuncio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', q='2025080415') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Modificar Anuncio</h1>
+        <p><a href="/">Volver a la página principal</a> | <a href="/listado_productos">Volver al listado</a></p>
+        <hr>
+        
+        <h3>Editando: {{ producto.titulo }}</h3>
+        <form action="{{ url_for('actualizar_producto', producto_id=producto_id) }}" method="POST" enctype="multipart/form-data">
+            <label for="tipo">Tipo de publicación:</label>
+            <select id="tipo" name="tipo">
+                <option value="Producto" {% if producto.tipo == 'Producto' %}selected{% endif %}>Producto</option>
+                <option value="Servicio" {% if producto.tipo == 'Servicio' %}selected{% endif %}>Servicio</option>
+            </select><br><br>
+
+            <label for="titulo">Título del artículo/servicio:</label>
+            <input type="text" id="titulo" name="titulo" value="{{ producto.titulo }}" required><br><br>
+            
+            <label for="descripcion">Descripción:</label>
+            <textarea id="descripcion" name="descripcion" required>{{ producto.descripcion }}</textarea><br><br>
+
+            <label for="precio">Precio:</label>
+            <input type="number" id="precio" name="precio" value="{{ producto.precio }}" required><br><br>
+            
+            <label for="imagen">Cambiar Imagen:</label>
+            {% if producto.imagen %}
+                <p>Imagen actual: <br><img src="{{ url_for('static', filename='uploads/' + producto.imagen) }}" alt="Imagen actual" style="max-width:200px; display:block; margin-top:5px;"></p>
+            {% else %}
+                <p>No hay imagen actual.</p>
+            {% endif %}
+            <input type="file" id="imagen" name="imagen" accept="image/*"><br><br>
+            
+            <label for="contacto">Contacto (Teléfono/Email):</label>
+            <input type="text" id="contacto" name="contacto" value="{{ producto.contacto }}" required><br><br>
+
+            <button type="submit">Guardar Cambios</button>
+        </form>
+    </div>
+</body>
+</html>

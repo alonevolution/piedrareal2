@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Residentes del Condominio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', q='2025080415') }}">
+</head>
+<body>
+    <div class="container">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo del Condominio" class="logo">
+        
+        <h1>Registro de Residentes del Condominio</h1>
+
+        <h2>Menú de la Comunidad</h2>
+        <p><a href="/login">Haz clic aquí para buscar residentes (acceso privado)</a></p>
+        <p><a href="/compraventa">Compra y Venta de Servicios y Productos</a></p>
+        <hr>
+        
+        <h3>Registrar nuevo residente</h3>
+        <form action="/agregar_residente" method="POST">
+            <label for="nombre_completo">Nombre completo:</label>
+            <input type="text" id="nombre_completo" name="nombre_completo" required><br><br>
+            
+            <label for="departamento">Departamento:</label>
+            <input type="text" id="departamento" name="departamento" required><br><br>
+
+            <label for="telefono">Teléfono:</label>
+            <input type="tel" id="telefono" name="telefono" required><br><br>
+            
+            <label for="cantidad_estacionamiento">Cantidad de estacionamientos:</label>
+            <input type="number" id="cantidad_estacionamiento" name="cantidad_estacionamiento" required><br><br>
+            
+            <label for="numeros_estacionamiento">Números de estacionamiento (separados por comas, o escribe 'no tengo'):</label>
+            <input type="text" id="numeros_estacionamiento" name="numeros_estacionamiento" required><br><br>
+
+            <label for="cantidad_bodegas">Cantidad de bodegas:</label>
+            <input type="number" id="cantidad_bodegas" name="cantidad_bodegas" required><br><br>
+
+            <label for="numeros_bodegas">Números de bodegas (separados por comas):</label>
+            <input type="text" id="numeros_bodegas" name="numeros_bodegas" required><br><br>
+            
+            <button type="submit">Agregar residente</button>
+        </form>
+    </div>
+</body>
+</html>

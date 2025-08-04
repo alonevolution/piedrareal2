@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Búsqueda de Residentes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', q='2025080415') }}">
+</head>
+<body>
+    <div class="container"></div>
+    <h1>Búsqueda de Residentes</h1>
+    <a href="/logout">Cerrar Sesión</a> | <a href="/">Volver a la página principal</a>
+    <hr>
+    
+    <h3>Buscar residente</h3>
+    <form action="/busqueda" method="POST">
+        <label for="query">Escribe tu búsqueda:</label>
+        <input type="text" id="query" name="query" required>
+        <br><br>
+        
+        <p>Buscar por:</p>
+        <input type="radio" id="departamento" name="search_type" value="departamento" checked>
+        <label for="departamento">Departamento</label><br>
+        
+        <input type="radio" id="estacionamiento" name="search_type" value="estacionamiento">
+        <label for="estacionamiento">Estacionamiento</label><br>
+        
+        <input type="radio" id="bodega" name="search_type" value="bodega">
+        <label for="bodega">Bodega</label><br><br>
+        
+        <button type="submit">Buscar</button>
+    </form>
+    
+    {% if resultados %}
+        <h3>Resultados para "{{ query }}" (en {{ search_type }})</h3>
+        <ul>
+            {% for residente in resultados %}
+                <li>
+                    <strong>Nombre:</strong> {{ residente.nombre_completo }},
+                    <strong>Depto:</strong> {{ residente.departamento }},
+                    <strong>Teléfono:</strong> {{ residente.telefono }},
+                    <strong>Estacionamientos:</strong> {{ residente.estacionamiento.cantidad }} (Números: {{ residente.estacionamiento.numeros }}),
+                    <strong>Bodegas:</strong> {{ residente.bodega.cantidad }} (Números: {{ residente.bodega.numeros }})
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        {% if query %}
+            <p>No se encontraron resultados para "{{ query }}" en {{ search_type }}.</p>
+        {% endif %}
+    {% endif %}
+
+</body>
+</html>

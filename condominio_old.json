@@ -1,0 +1,19 @@
+[
+    {
+        "nombre_completo": "GERARDO  FERNANDO CORONADO POBLETE",
+        "departamento": "1207C",
+        "telefono": "938971191",
+        "estacionamiento": {
+            "cantidad": 0,
+            "numeros": [
+                "0"
+            ]
+        },
+        "bodega": {
+            "cantidad": 1,
+            "numeros": [
+                "69"
+            ]
+        }
+    }
+]
